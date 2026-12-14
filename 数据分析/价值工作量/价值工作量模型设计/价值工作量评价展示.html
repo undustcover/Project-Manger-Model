@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>价值工作量评价 · 生产经营平台</title>
+<style>
+:root{color-scheme:light;--ink:#192d2a;--muted:#52635f;--line:#dce4df;--paper:#f3f5f0;--green:#145c50;--mint:#b9e0ce;--white:#fff;--rust:#9a472d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,select{font:inherit}
+a{color:var(--green);text-underline-offset:4px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ba743a;outline-offset:3px}
+.wrap{max-width:1420px;margin:auto;padding-inline:clamp(16px,4vw,60px)}
+header{background:#102e2a;color:#fff;border-bottom:4px solid #8dbba6}
+.mast{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:18px;border-bottom:1px solid #ffffff35}
+.mast div{font-weight:700;letter-spacing:.08em}
+.mast a{color:#dcf3e8;font-size:.88rem}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:35px 0 37px}
+.hero p{color:#c3ddd4;margin:0}
+h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.15;letter-spacing:-.035em;margin:9px 0 12px}
+.sample{border:1px solid #769d8e;color:#dcf3e8;padding:6px 13px;border-radius:4px;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;padding:24px 0 16px}
+.controls label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+select{color:var(--ink);background:var(--white);border:1px solid #bccac2;border-radius:5px;padding:8px 31px 8px 10px}
+.scope{margin:0 0 22px;color:var(--muted);font-size:.88rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric,.panel{background:var(--white);border:1px solid var(--line);border-radius:9px}
+.metric{padding:16px 20px;border-top:3px solid #a1b9ab}
+.metric:last-child{background:#e2f1e8;border-top-color:var(--green)}
+.metric span{color:var(--muted)}
+.metric strong{display:block;font:700 clamp(1.75rem,3.5vw,2.65rem)/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.negative{color:var(--rust)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.panel{min-width:0;padding:clamp(15px,2vw,24px)}
+h2{font-size:1.25rem;margin:0}
+.heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.heading span,.hint{color:var(--muted);font-size:.84rem}
+.trend{display:grid;gap:16px}
+.chart-row{padding:10px 0;border-top:1px solid var(--line)}
+.chart-month{display:block;font-size:.87rem;margin-bottom:6px}
+.barline{display:grid;grid-template-columns:2.7rem 1fr 4.1rem;align-items:center;gap:8px;font-size:.82rem;margin:5px 0;font-variant-numeric:tabular-nums}
+.track{background:#f1f4f1;height:12px;border-radius:3px;overflow:hidden}
+.bar{display:block;height:100%;background:#9eb6aa;border-radius:3px}
+.bar.actual{background:#197768}
+.barline b{text-align:right}
+.dim{border-top:1px solid var(--line);padding:9px 0}
+.dim summary{cursor:pointer}
+.dim summary strong{margin-left:4px}
+.dim p{margin:6px 0 1px;color:var(--muted);font-size:.88rem}
+.status{float:right;margin-left:8px;color:var(--rust);font-size:.83rem}
+.status.ready{color:var(--green)}
+.tabular{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.83rem;background:#ebf0eb;color:#374e46}
+.num{text-align:right}
+.drill{background:#ecf6f0;color:var(--green);border:1px solid #b5cfc3;border-radius:5px;padding:5px 9px;cursor:pointer}
+.details{margin-top:18px}
+.details summary{cursor:pointer;color:var(--green);font-weight:700;margin-bottom:9px}
+footer{padding-block:20px 30px;color:var(--muted);font-size:.88rem}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.hero{align-items:flex-start;flex-direction:column}.metric{padding:12px}.controls{gap:12px}.mast{font-size:.87rem}.status{float:none;display:block;margin-left:23px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mast"><div>生产经营平台</div><a href="价值工作量展示字段清单.md">字段与聚合公式 ↗</a></div>
+    <div class="hero"><div><p>在建项目经营分析</p><h1>价值工作量评价</h1><p>示例项目 P · 合同 P-01</p></div><span class="sample">虚拟数据</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls">
+    <label>评价对象<select id="object"><option value="all">项目 P</option><option value="A">A 井</option><option value="B">B 井</option></select></label>
+    <label>业务月<select id="month"><option value="11">2026 年 11 月</option><option value="10">2026 年 10 月</option></select></label>
+    <label>统计口径<select id="period"><option value="month">当月</option><option value="total" selected>累计</option></select></label>
+    <label>实绩版本<select id="version"><option value="original">原发布</option><option value="revised">历史修订</option></select></label>
+  </div>
+  <p id="scope" class="scope" aria-live="polite"></p>
+  <section aria-label="计划执行关键指标" id="metrics" class="metrics"></section>
+  <div class="grid">
+    <section class="panel" aria-labelledby="trend-title">
+      <div class="heading"><h2 id="trend-title">计划与实绩</h2><span>浅绿为计划 · 深绿为实绩</span></div>
+      <div id="trend" class="trend"></div>
+    </section>
+    <section class="panel" aria-labelledby="dimension-title">
+      <div class="heading"><h2 id="dimension-title">评价维度</h2><span id="coverage"></span></div>
+      <div id="dimensions"></div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="details-title">
+    <div class="heading"><h2 id="details-title">单井执行明细</h2><span>金额单位为万元</span></div>
+    <div id="drill" class="tabular"></div>
+    <details class="details"><summary>查看工况月报来源行</summary><div id="source" class="tabular"></div></details>
+    <details class="details"><summary>查看旧表确认与收现字段</summary><p class="hint">初始架构 WBS 第三层属性。示例未提供这组字段的记录，空值显示「—」。</p>
+      <div id="legacy" class="tabular"></div>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><a href="价值工作量数据分析模型设计方案.md">模型设计方案</a> · <a href="../../../初始架构/项目结构分解.md">初始架构字段来源</a></footer>
+<script>
+"use strict";
+// 虚拟输入使用初始架构字段。WBS 前缀与对象映射只适用于该示例。
+const months = [10, 11];
+const plans = [
+  {"WBS元素（第一层）":"P-01", 年度:2026, "10月":50, "11月":100},
+  {"WBS元素（第二层）":"P-01-A", 年度:2026, "10月":40, "11月":80},
+  {"WBS元素（第二层）":"P-01-B", 年度:2026, "10月":10, "11月":20}
+];
+const tasks = [
+  {井号:"A", "WBS元素（第二层）":"P-01-A"},
+  {井号:"B", "WBS元素（第二层）":"P-01-B"}
+];
+const rows = [
+  {"WBS元素（第三层）":"P-01-A-01", 年度:2026, 月度:10, 工序描述:"钻进", 实际工作量:300, 单位:"米", 综合单价:0.1},
+  {"WBS元素（第三层）":"P-01-B-01", 年度:2026, 月度:10, 工序描述:"钻进", 实际工作量:200, 单位:"米", 综合单价:0.1},
+  {"WBS元素（第三层）":"P-01-A-01", 年度:2026, 月度:11, 工序描述:"钻进", 实际工作量:400, 单位:"米", 综合单价:0.1},
+  {"WBS元素（第三层）":"P-01-B-01", 年度:2026, 月度:11, 工序描述:"钻进", 实际工作量:400, 单位:"米", 综合单价:0.1}
+];
+const legacyFields = ["已确认价值工作量","价值工作量确认时间","已收现金额","收现确认时间","计划收现时间"];
+const legacyRows = [];
+const dimensions = [
+  {name:"价值工作量计划执行", state:"基础指标可算", description:"工况月报按价量汇总，与同范围正式月计划比较。评分规则待回测。"},
+  {name:"合同计量与变更", state:"缺合同依据", description:"内部金额可复算。合同计量核对额、变更估算与争议金额需补适用条款、计量和变更凭据。"},
+  {name:"交付质量与验收", level:"well", state:"待核验", description:"首验通过率与待验范围需应验清单、首验及复验记录。首版口径待确认。"},
+  {name:"签认履约", state:"缺签认凭据", description:"覆盖率、到期及时率和签认差额需正式签认单、覆盖范围、期限和本次净额。"},
+  {name:"结算与开票", level:"project", state:"缺财务凭据", description:"结算对账差、待结算与待开票需正式结算及发票批次、应办条件和关联范围。"},
+  {name:"回款履约", level:"project", state:"缺应收与核销", description:"到期回款率、到期未收与逾期余额需应收分期、到期日及现金核销记录。"}
+];
+const get = id => document.getElementById(id);
+const number = new Intl.NumberFormat("zh-CN", {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmt = value => value == null ? "—" : number.format(value);
+const pct = value => value == null ? "—" : fmt(value * 100) + "%";
+const delta = value => value > 0 ? "+" + fmt(value) : fmt(value);
+const sum = values => values.reduce((total, value) => total + value, 0);
+const rowAmount = row => row.实际工作量 * row.综合单价;
+const taskKey = well => tasks.find(task => task.井号 === well)?.["WBS元素（第二层）"];
+const inScope = (row, well) => well === "all" || row["WBS元素（第三层）"].startsWith(taskKey(well) + "-");
+
+function selectedRows(well, period, version) {
+  return rows.filter(row => inScope(row, well) && period.includes(row.月度)).map(row => {
+    const revised = version === "revised" && row.月度 === 10 && row["WBS元素（第三层）"] === "P-01-A-01";
+    return revised ? {...row, 实际工作量:350} : row;
+  });
+}
+
+function calculate(well, period, version) {
+  const planRow = well === "all" ? plans[0] : plans.find(plan => plan["WBS元素（第二层）"] === taskKey(well));
+  const plan = sum(period.map(month => planRow[month + "月"]));
+  const actual = sum(selectedRows(well, period, version).map(rowAmount));
+  return {plan, actual, difference:actual - plan, rate:plan > 0 ? actual / plan : null};
+}
+
+function table(headers, body) {
+  return "<table><thead><tr>" + headers.map(header => `<th scope="col">${header}</th>`).join("") +
+    "</tr></thead><tbody>" + body.join("") + "</tbody></table>";
+}
+
+function metric(label, value, negative = false) {
+  return `<div class="metric"><span>${label}</span><strong${negative ? ' class="negative"' : ""}>${value}</strong></div>`;
+}
+
+function render() {
+  const well = get("object").value;
+  const month = Number(get("month").value);
+  const version = get("version").value;
+  const period = get("period").value === "month" ? [month] : months.filter(value => value <= month);
+  const project = well === "all";
+  const headline = calculate(well, period, version);
+  const first = period[0];
+  const windowLabel = first === month ? `2026 年 ${month} 月` : `2026 年 ${first}–${month} 月`;
+  const snapshot = version === "original" ? `2026 年 ${month} 月 ${month === 11 ? 30 : 31} 日` : "2026 年 12 月 10 日";
+  get("scope").textContent = `${windowLabel} · 数据截至 ${snapshot} · 人民币万元，不含税 · 计划版本 P1 / 月报 ${version === "original" ? "原发布 R1" : "修订 R2（10 月 A 井）"}`;
+  get("metrics").innerHTML = [
+    metric("计划额", fmt(headline.plan)), metric("实绩额", fmt(headline.actual)),
+    metric("金额偏差", delta(headline.difference), headline.difference < 0), metric("完成率", pct(headline.rate))
+  ].join("");
+  const trend = period.map(value => ({month:value, ...calculate(well, [value], version)}));
+  const scale = Math.max(1, ...trend.flatMap(value => [value.plan, value.actual]));
+  get("trend").innerHTML = trend.map(value => {
+    const bar = (label, amount, actual = false) =>
+      `<div class="barline"><span>${label}</span><span class="track" aria-hidden="true"><span class="bar${actual ? " actual" : ""}" style="width:${100 * amount / scale}%"></span></span><b>${fmt(amount)}</b></div>`;
+    return `<div class="chart-row"><strong class="chart-month">${value.month} 月</strong>${bar("计划", value.plan)}${bar("实绩", value.actual, true)}</div>`;
+  }).join("");
+  const visible = dimensions.filter(item => !item.level || item.level === (project ? "project" : "well"));
+  get("coverage").textContent = `正式参评 0 / ${visible.length} · 暂无评分`;
+  get("dimensions").innerHTML = visible.map((item, i) =>
+    `<details class="dim"${i === 0 ? " open" : ""}><summary><strong>${item.name}</strong><span class="status${i === 0 ? " ready" : ""}">${item.state}</span></summary><p>${item.description}</p></details>`
+  ).join("");
+  get("details-title").textContent = project ? "单井执行明细" : `${well} 井执行明细`;
+  const wells = project ? tasks.map(task => task.井号) : [well];
+  get("drill").innerHTML = table(["单井", "WBS 任务", "计划额", "实绩额", "偏差", "完成率"], wells.map(id => {
+    const {plan, actual, difference, rate} = calculate(id, period, version);
+    const label = project ? `<button type="button" class="drill" data-well="${id}">${id} 井 ↗</button>` : `${id} 井`;
+    return `<tr><th scope="row">${label}</th><td>${taskKey(id)}</td><td>${fmt(plan)}</td><td>${fmt(actual)}</td><td>${delta(difference)}</td><td>${pct(rate)}</td></tr>`;
+  }));
+  const sources = selectedRows(well, period, version);
+  get("source").innerHTML = table(["业务月","工况 WBS","工序描述","实际工作量","单位","综合单价（万元／单位）","内部金额（万元）"], sources.map(row =>
+    `<tr><td>${row.年度}-${row.月度}</td><td>${row["WBS元素（第三层）"]}</td><td>${row.工序描述}</td><td>${row.实际工作量}</td><td>${row.单位}</td><td>${fmt(row.综合单价)}</td><td>${fmt(rowAmount(row))}</td></tr>`
+  ));
+  get("legacy").innerHTML = table(["工况 WBS", ...legacyFields], [...new Set(sources.map(row => row["WBS元素（第三层）"]))].map(key => {
+    const old = legacyRows.find(row => row["WBS元素（第三层）"] === key);
+    return `<tr><td>${key}</td>${legacyFields.map(field => `<td>${old?.[field] ?? "—"}</td>`).join("")}</tr>`;
+  }));
+}
+
+["object","month","period","version"].forEach(id => get(id).addEventListener("change", render));
+get("drill").addEventListener("click", event => {
+  const button = event.target.closest("button[data-well]");
+  if (!button) return;
+  get("object").value = button.dataset.well;
+  render();
+  get("object").focus();
+});
+render();
+</script>
+</body>
+</html>

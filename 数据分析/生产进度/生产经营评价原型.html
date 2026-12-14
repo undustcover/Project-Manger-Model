@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生产经营平台 · 项目评价</title>
+<style>
+:root{color-scheme:light;--ink:#172832;--muted:#526771;--line:#dbe4e5;--paper:#f4f7f6;--teal:#086b60;--teal-bg:#e4f3ef;--amber:#8b4614;--amber-bg:#fff0df;--nav:#122b32}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}button,select{font:inherit;color:inherit}button,select,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--teal)}:focus-visible{outline:3px solid #008779;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,44px);line-height:1.18;letter-spacing:-.045em}h2{font-size:21px}h3{font-size:16px}small,.muted{color:var(--muted)}small{font-size:12px}.mono,.value,.score{font-variant-numeric:tabular-nums}.frame{max-width:1410px;margin:auto;padding:0 clamp(16px,4vw,60px)}.mast{background:var(--nav);color:#fff}.mast .frame{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.05em}.mark{height:30px;width:30px;display:grid;place-items:center;background:#a4ead7;color:#143932;border-radius:7px;font-size:18px}.mast a{color:#d6e8eb;text-decoration:none}.mast a:hover{text-decoration:underline}.hero{background:#e8f0ed;border-bottom:1px solid var(--line);padding:32px 0 25px}.hero .frame{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.breadcrumb{color:#3a635e;margin-bottom:8px;font-weight:650}.hero h1+p{margin-top:10px;color:var(--muted)}.scenario label{display:block;font-weight:700;margin-bottom:5px}.scenario select,select{background:#fff;border:1px solid #bbc9cc;border-radius:7px;padding:8px 32px 8px 11px}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:23px;overflow:auto}.tabs button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:14px 3px 11px;color:var(--muted);font-weight:700}.tabs [aria-pressed=true]{border-color:var(--teal);color:var(--teal)}main{padding-bottom:40px}.summary{display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:12px;margin-bottom:17px}.tile,.panel{border:1px solid var(--line);border-radius:11px;background:white}.tile{min-height:112px;padding:15px 17px}.tile:first-child{background:var(--nav);border-color:var(--nav);color:white}.tile:first-child small{color:#b9d2d4}.tile .value{font-size:31px;font-weight:760;line-height:1.2;margin:7px 0 4px;white-space:nowrap}.tile small{display:block}.columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start}.panel{min-width:0;overflow:hidden}.heading{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.heading p{color:var(--muted);font-size:12px;margin-top:3px}.pad{padding:16px 19px}.metric{display:grid;grid-template-columns:minmax(125px,1.25fr) minmax(68px,.72fr) minmax(80px,1fr) 60px;gap:10px;align-items:center;width:100%;padding:13px 16px;text-align:left;background:white;border:0;border-bottom:1px solid var(--line)}.metric:last-child{border-bottom:0}.metric[aria-pressed=true]{background:#edf6f2;box-shadow:inset 3px 0 var(--teal)}.metric:hover{background:#f1f8f5}.metric strong,.metric small{display:block}.metric .score{text-align:right;font-size:16px;font-weight:750}.track{height:7px;background:#e5eeec;border-radius:9px;overflow:hidden}.fill{background:#138573;height:100%;border-radius:9px}.track.empty{background:repeating-linear-gradient(135deg,#e4e9e9 0 4px,#f4f6f6 4px 8px)}.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:750;background:var(--teal-bg);color:var(--teal)}.badge.warn{background:var(--amber-bg);color:var(--amber)}.details .pad{display:grid;gap:13px}.details dl{display:grid;gap:12px;margin:0}.details dt{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}.details dd{margin:0;overflow-wrap:anywhere}.formula{display:block;background:#eef4f3;padding:9px 10px;border-radius:6px;color:#173b36;font:inherit;font-variant-numeric:tabular-nums}.gap{background:#fff4e7;color:#673b18;padding:9px 10px;border-radius:6px}.wide{grid-column:1/-1}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 14px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#f4f7f6;color:#41565e;font-size:12px;font-weight:750}tbody tr:last-child td{border-bottom:0}td button.link{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;font-weight:700}.well-chart{display:grid;grid-template-columns:minmax(160px,1fr) minmax(140px,1fr);align-items:center;gap:12px}.well-chart canvas{display:block;width:100%;max-width:300px;aspect-ratio:1;margin:auto}.well-chart .metric{grid-template-columns:minmax(0,1fr) 55px;padding:8px 9px;gap:6px}.note{background:#f2f7f5;border-left:3px solid #6ba79b;padding:9px 12px;margin-top:12px}.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:16px}.bench article{padding:15px}.bench .value{font-weight:750;font-size:23px;margin:4px 0}.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.flow b{padding:7px 10px;background:#edf5f3;border-radius:7px}.footer{margin-top:18px;color:var(--muted);font-size:12px}.stack{display:grid;gap:16px}[hidden]{display:none!important}@media(max-width:940px){.summary{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:580px){.mast .frame{gap:8px}.mast a{font-size:12px}.hero{padding:23px 0 19px}.tabs{gap:13px}.bench{grid-template-columns:1fr}.metric{grid-template-columns:minmax(0,1.2fr) minmax(55px,.8fr) 50px;padding:11px 10px}.metric>.track{display:none}.tile{padding:13px 10px;min-height:104px}.tile .value{font-size:24px}.heading,.pad{padding:13px}.well-chart{grid-template-columns:1fr}.well-chart canvas{max-width:235px}.scroll table{min-width:600px}}
+.metric{grid-template-columns:minmax(115px,1.25fr) minmax(65px,.72fr) minmax(60px,1fr) 83px}
+.metric .score{white-space:nowrap}
+@media(max-width:580px){.metric{grid-template-columns:minmax(0,1.2fr) minmax(50px,.8fr) 78px}.metric .score{font-size:14px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .value{white-space:normal}}
+.gantt-panel{margin-bottom:17px}
+.gantt-tools,.gantt-key{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.gantt-tools label{display:flex;align-items:center;gap:5px;font-size:12px}
+.gantt-key{padding:9px 19px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.gantt-key span{display:inline-flex;gap:5px;align-items:center}.gantt-key i{width:13px;height:7px;border-radius:3px}
+.plan{background:#a7b9cf}.records{background:#137b69}.open-run{background:repeating-linear-gradient(135deg,#137b69 0 4px,#66a99e 4px 7px)}.gantt-key i.today{background:#b66424;width:2px;height:12px}
+.timeline{min-width:700px;--gantt-label:205px}
+.g-row{display:grid;grid-template-columns:var(--gantt-label) minmax(0,1fr);border-bottom:1px solid #e4ebeb;min-height:44px}
+.g-scale{min-height:32px;background:#edf3f3;color:#405963;font-size:12px}
+.g-label{position:sticky;left:0;z-index:2;display:flex;align-items:center;gap:6px;background:#fff;border-right:1px solid var(--line);padding:4px 6px 4px calc(11px + var(--depth,0)*14px);min-width:0}
+.g-scale .g-label{background:#edf3f3;font-weight:700}
+.g-label button{border:0;background:none;border-radius:4px;padding:3px 4px;line-height:1.25;text-align:left}
+.g-label button:hover{background:#e1f2ed}.g-label .g-toggle,.g-label .g-indent{width:18px;flex:none;padding-inline:3px}
+.g-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-type{color:var(--muted);font-size:10px;white-space:nowrap}
+.g-track{position:relative;background:repeating-linear-gradient(to right,transparent 0 calc(var(--tick) - 1px),#e8eeee calc(var(--tick) - 1px) var(--tick))}
+.g-mark{position:absolute;top:6px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:5px}
+.g-today{position:absolute;top:0;bottom:0;border-left:2px solid #ba733a;pointer-events:none}
+.g-bar{position:absolute;top:8px;height:10px;border:0;border-radius:4px;min-width:4px;padding:0}.g-bar.records,.g-bar.open-run{top:24px}
+.g-bar:hover,.g-bar:focus-visible{box-shadow:0 0 0 2px #0e3029}.g-row.selected .g-label,.g-row.selected .g-track{background-color:#e7f4ee}
+.gantt-detail{padding:12px 19px;background:#edf6f3;display:grid;gap:7px}
+.gantt-detail dl{display:flex;gap:8px 20px;flex-wrap:wrap;margin:0}.gantt-detail dt{font-size:11px;color:var(--muted)}.gantt-detail dd{margin:0}
+.gantt-detail .link{padding:0;border:0;background:none;color:var(--teal);font-weight:700;text-decoration:underline}
+.milestone-row{min-height:28px;background:#f5f8fb}
+.milestone-row .g-label{background:#f5f8fb;color:#3c5574;padding-left:38px;font-size:12px}
+.milestone-row.selected .g-label,.milestone-row.selected .g-track{background-color:#eaf0ff}
+.milestone-marker{position:absolute;width:18px;height:14px;transform:translateX(-50%);border:0;background:none;padding:0;color:#285794}
+.milestone-marker.planned{top:0}.milestone-marker.actual{top:14px}
+.milestone-marker::after,.gantt-key i.diamond{display:block;width:8px;height:8px;border:1.5px solid currentColor;transform:rotate(45deg);border-radius:1px;background:white;color:#285794}
+.milestone-marker::after{content:"";margin:auto}
+.milestone-marker.actual::after,.gantt-key i.diamond.actual{background:#285794}
+.milestone-marker[aria-pressed=true]::after,.milestone-marker:hover::after{box-shadow:0 0 0 3px #cbd9f3}
+.project-chart .well-chart{grid-template-columns:minmax(150px,1fr) minmax(170px,1.25fr)}
+.project-chart .well-chart .metric{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:580px){.timeline{--gantt-label:158px}.g-label{padding-left:calc(6px + var(--depth,0)*8px)}.g-type{display:none}.project-chart .well-chart{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="frame"><div class="brand"><span class="mark" aria-hidden="true">▥</span>生产经营平台</div><a href="数据结构规划.md">查看数据结构规划 ↗</a></div></header>
+<section class="hero"><div class="frame"><div><p class="breadcrumb">在建项目评价 <span aria-hidden="true">／</span> 界面原型</p><h1>北区钻井项目</h1><p>演示项目 · 统计截至 2026-12-11 · 当地自然日</p></div><div class="scenario"><label for="scenario">取数场景</label><select id="scenario"><option value="initial">只看初始架构字段</option><option value="complete">模拟补齐评分所需记录</option></select></div></div></section>
+<main class="frame">
+  <nav class="tabs" aria-label="评价模块">
+    <button type="button" data-tab="project" aria-pressed="true">项目生产进度</button>
+    <button type="button" data-tab="well" aria-pressed="false">单井评价</button>
+    <button type="button" data-tab="business" aria-pressed="false">价值工作量与成本</button>
+    <button type="button" data-tab="model" aria-pressed="false">数据用途与缺口</button>
+  </nav>
+  <div id="content"></div>
+  <div class="footer" id="footnote">全页使用虚构数据。初始字段来自「初始架构」三份文档，带缺口的字段仅在模拟补齐场景提供演示输入。</div>
+</main>
+<script>
+'use strict';
+const cutoff = '2026-12-11';
+const wells = [
+  {id:'北钻-01', start:'2026-11-15', plan:'2026-12-05', actualStart:'2026-11-15', actual:'2026-12-07', drilledHours:528, npt:79.2, rotary:211.2, trip:8, footageHours:40, waiting:10, buildHours:600, metres:844.8},
+  {id:'北钻-02', start:'2026-11-17', plan:'2026-12-07', actualStart:'2026-11-17', actual:null, drilledHours:576, npt:57.6, rotary:230.4, trip:10, footageHours:50, waiting:0, buildHours:648, metres:921.6},
+  {id:'北钻-03', start:'2026-11-27', plan:'2026-12-17', actualStart:'2026-11-27', actual:'2026-12-10', drilledHours:312, npt:31.2, rotary:156, trip:5, footageHours:50, waiting:0, buildHours:336, metres:624}
+];
+const demo = {firstUse:'2026-12-14', release:'2026-12-16', deadline:'2026-12-31', baselineDelivery:'2026-12-21', delivery:'2026-12-26', revisions:1};
+const day = (a,b) => (Date.parse(a)-Date.parse(b))/86400000;
+const clip = value => Math.max(0,Math.min(1,value));
+const fmt = value => value == null ? '—' : value.toFixed(2);
+const pct = value => (value*100).toFixed(1)+'%';
+const short = value => value ? value.slice(5) : '—';
+const limit = well => Math.max(2,day(well.plan,well.start)*.2);
+const delayScore = (delay,well) => 5*clip(1-Math.max(0,delay)/limit(well));
+const badge = (text,warn=false) => '<span class="badge'+(warn?' warn':'')+'">'+text+'</span>';
+const scenarios = document.getElementById('scenario');
+const content = document.getElementById('content');
+let tab = 'project';
+let selectedWell = 0;
+let selectedMetric = {project:0,well:0};
+const expandedWbs = new Set(['PROJECT']);
+let selectedWbs = null;
+let selectedMilestone = null;
+let showCompletedWells = false;
+const timeStart = '2026-11-09';
+const timeEnd = '2026-12-28';
+const gWeeks = ['2026-11-09','2026-11-16','2026-11-23','2026-11-30','2026-12-07','2026-12-14','2026-12-21'];
+const timelinePosition = date => day(date,timeStart)/day(timeEnd,timeStart)*100;
+
+const nodes = [
+  {code:'PROJECT',label:'北区钻井合同',level:1,plan:['2026-11-11','2026-12-26'],actual:['2026-11-12'],covered:cutoff},
+  ...wells.flatMap((well,index)=>{
+    const code = '1.'+(index+1);
+    const setup = ['2026-11-11','2026-11-13','2026-11-23'][index];
+    const setupActual = ['2026-11-12','2026-11-14','2026-11-24'][index];
+    const delivery = ['2026-12-08','2026-12-19','2026-12-22'][index];
+    const isComplete = index===0;
+    const closeout = index===0 ? ['2026-12-08','2026-12-09'] : index===2 ? ['2026-12-11'] : [];
+    return [
+      {code,parent:'PROJECT',label:well.id,level:2,well:index,complete:isComplete,plan:[setup,delivery],actual:[setupActual,isComplete?closeout[1]:null],covered:cutoff},
+      {code:code+'.1',parent:code,label:'搬安',level:3,well:index,plan:[setup,well.start],actual:[setupActual,well.actualStart]},
+      {code:code+'.2',parent:code,label:'钻井',level:3,well:index,plan:[well.start,well.plan],actual:[well.actualStart,well.actual],covered:cutoff},
+      {code:code+'.2.1',parent:code+'.2',label:'开钻准备',level:4,well:index,plan:[well.start,well.start],actual:[well.actualStart,well.actualStart]},
+      {code:code+'.2.2',parent:code+'.2',label:'钻进作业',level:4,well:index,plan:[well.start,well.plan],actual:[well.actualStart,well.actual],covered:cutoff},
+      {code:code+'.3',parent:code,label:'独立完井',level:3,well:index,plan:[well.plan,delivery],actual:closeout,covered:cutoff}
+    ];
+  })
+];
+const wbsNames = ['','合同','单井任务','工况','工序'];
+const wbsFields = ['', '合同计划开始日期、合同计划完成日期、合同实际开始日期、合同实际结束日期','任务计划开始日期、任务计划完成日期、任务实际开始日期、任务实际结束日期','工况计划开始日期、工况计划完成日期、工况实际开始日期、工况实际结束日期','工序计划开始日期、工序计划完成日期、工序实际开始日期、工序实际结束日期'];
+const milestones = wells.flatMap((well,index)=>{
+  const wellCode = '1.'+(index+1);
+  const drilling = nodes.find(node=>node.code===wellCode+'.2');
+  const completion = nodes.find(node=>node.code===wellCode+'.3');
+  return [
+    {name:'开钻',source:drilling,side:0,field:'工况计划开始日期、工况实际开始日期'},
+    {name:'完钻',source:drilling,side:1,field:'工况计划完成日期、工况实际结束日期'},
+    {name:'完井',source:completion,side:1,field:'工况计划完成日期、工况实际结束日期'}
+  ].map(event=>({...event,id:wellCode+'-'+event.name,well:index,wellCode,plan:event.source.plan[event.side],actual:event.source.actual[event.side]}));
+});
+
+function wbsBar(node,kind){
+  const [start,finish] = node[kind];
+  if(!start) return '';
+  const end = finish || node.covered;
+  const pending = kind==='actual'&&!finish;
+  const name = pending ? '实绩覆盖' : kind==='plan' ? '计划' : '实际';
+  const label = node.label+' '+name+' '+short(start)+' 至 '+short(end);
+  return '<button type="button" class="g-bar '+(pending?'open-run':kind==='plan'?'plan':'records')+'" data-node="'+node.code+'" data-bar="'+kind+'" title="'+label+'" aria-label="'+label+'" style="left:'+timelinePosition(start)+'%;width:'+Math.max(.9,timelinePosition(end)-timelinePosition(start))+'%"></button>';
+}
+
+function wbsDetails(node,complete){
+  if(!node) return '';
+  const beyondPlan = node.actual[0]&&!node.actual[1]&&day(cutoff,node.plan[1])>0;
+  const wait = node.code==='1.2.2'||node.code==='1.2';
+  const status = node.actual[1]?'已记录结束':!node.actual[0]?'无实际开始记录':beyondPlan?(complete?'确认逾期未结束':'结束状态待核实'):'已记录开始';
+  const range = dates => dates[0]?short(dates[0])+' → '+short(dates[1]):'—';
+  const delta = node.actual[1] ? day(node.actual[1],node.plan[1]) : beyondPlan&&complete ? day(cutoff,node.plan[1]) : null;
+  const ancestors = [];
+  for(let item=node;item;item=nodes.find(parent=>parent.code===item.parent)) ancestors.unshift(item.label);
+  return '<div class="gantt-detail"><h3>'+ancestors.join(' / ')+'</h3><dl><div><dt>WBS 节点</dt><dd>'+node.code+' · '+wbsNames[node.level]+'</dd></div><div><dt>计划起止</dt><dd>'+range(node.plan)+'</dd></div><div><dt>实际起止</dt><dd>'+range(node.actual)+'</dd></div>'+(node.actual[0]&&!node.actual[1]?'<div><dt>实绩覆盖截至</dt><dd>'+short(node.covered)+'</dd></div>':'')+'<div><dt>结束状态</dt><dd>'+badge(status,beyondPlan)+'</dd></div><div><dt>结束偏差</dt><dd>'+(delta==null?'—':(delta>0?'+':'')+delta+' 天'+(!node.actual[1]?'（暂估）':''))+'</dd></div></dl><small>初始 WBS '+wbsNames[node.level]+'字段 · '+wbsFields[node.level]+(wait?'；工序时效按第四层实际进度明细分类和起止核算。':'')+'</small>'+(node.well!=null?'<div><button type="button" class="link" data-well="'+node.well+'">查看 '+wells[node.well].id+' 单井五轴 →</button></div>':'')+'</div>';
+}
+
+function milestoneRow(event,marker){
+  const selected = selectedMilestone===event.id;
+  const button = (date,kind)=>{
+    if(!date) return '';
+    const label = wells[event.well].id+' '+(kind==='planned'?'计划':'实际')+event.name+' '+date;
+    return '<button type="button" class="milestone-marker '+kind+'" data-milestone="'+event.id+'" data-marker="'+kind+'" aria-pressed="'+selected+'" aria-label="'+label+'" title="'+label+'" style="left:'+timelinePosition(date)+'%"></button>';
+  };
+  return '<div class="g-row milestone-row'+(selected?' selected':'')+'"><div class="g-label"><button type="button" data-milestone="'+event.id+'" aria-pressed="'+selected+'">里程碑 · '+event.name+'</button></div><div class="g-track">'+marker+button(event.plan,'planned')+button(event.actual,'actual')+'</div></div>';
+}
+
+function milestoneDetails(event,complete){
+  const overdue = !event.actual&&day(cutoff,event.plan)>0;
+  const confirmedPending = complete&&overdue&&event.name==='完钻'&&event.well===1;
+  const status = event.actual?'已有示例实际日期':confirmedPending?'确认逾期未发生':overdue?'实际日期待核实':'待到期核实';
+  const difference = event.actual?day(event.actual,event.plan):confirmedPending?day(cutoff,event.plan):null;
+  const dayText = difference==null?'—':(difference>0?'+':'')+difference+' 天'+(confirmedPending?'（暂估）':'');
+  return '<div class="gantt-detail"><h3>'+wells[event.well].id+' / '+event.name+'里程碑</h3><dl><div><dt>计划日期</dt><dd>'+event.plan+'</dd></div><div><dt>实际日期</dt><dd>'+(event.actual||'—')+'</dd></div><div><dt>事件状态</dt><dd>'+badge(status,overdue)+'</dd></div><div><dt>节点偏差</dt><dd>'+dayText+'</dd></div></dl><small>初始字段候选 · WBS 第三层「'+event.field+'」。示例事件按对应工况映射，正式里程碑仍需确认。</small><div><button type="button" class="link" data-node="'+event.source.code+'">查看 '+event.source.label+' 工况 →</button></div></div>';
+}
+
+function gantt(complete){
+  const visible = [];
+  const add = node=>{
+    if(node.complete&&!showCompletedWells) return;
+    visible.push(node);
+    if(expandedWbs.has(node.code)) nodes.filter(child=>child.parent===node.code).forEach(add);
+  };
+  add(nodes[0]);
+  const tick = (100/gWeeks.length).toFixed(5)+'%';
+  const marker = '<span class="g-today" style="left:'+timelinePosition(cutoff)+'%"></span>';
+  const rows = visible.map(node=>{
+    const hasChildren = nodes.some(child=>child.parent===node.code);
+    const label = hasChildren?'<button class="g-toggle" type="button" data-expand="'+node.code+'" aria-label="'+node.label+' 子节点" aria-expanded="'+expandedWbs.has(node.code)+'">'+(expandedWbs.has(node.code)?'▾':'▸')+'</button>':'<span class="g-indent"></span>';
+    const milestoneRows = node.level===2 ? milestones.filter(event=>event.wellCode===node.code).map(event=>milestoneRow(event,marker)).join('') : '';
+    return '<div class="g-row'+(selectedWbs===node.code?' selected':'')+'"><div class="g-label" style="--depth:'+(node.level-1)+'">'+label+'<button type="button" class="g-name" data-node="'+node.code+'" aria-pressed="'+(selectedWbs===node.code)+'">'+node.label+'</button><span class="g-type">'+wbsNames[node.level]+'</span></div><div class="g-track">'+marker+wbsBar(node,'plan')+wbsBar(node,'actual')+'</div></div>'+milestoneRows;
+  }).join('');
+  const event = milestones.find(item=>item.id===selectedMilestone&&visible.some(node=>node.code===item.wellCode));
+  const details = event?milestoneDetails(event,complete):wbsDetails(visible.find(node=>node.code===selectedWbs),complete);
+  return '<section class="panel gantt-panel"><header class="heading"><div><h2>项目施工甘特图</h2><p>点菱形查里程碑，展开单井查工况与工序</p></div><div class="gantt-tools"><label><input id="completed-wells" type="checkbox" '+(showCompletedWells?'checked':'')+'> 显示已完工井</label></div></header><div class="gantt-key"><span><i class="plan"></i>计划</span><span><i class="records"></i>实际</span><span><i class="open-run"></i>进行中实绩覆盖</span><span><i class="diamond"></i>计划里程碑</span><span><i class="diamond actual"></i>实际里程碑</span><span><i class="today"></i>统计截至 12-11</span></div><div class="scroll" id="gantt-scroll" tabindex="0" aria-label="项目时间轴，可横向滚动"><div class="timeline" style="--tick:'+tick+'"><div class="g-row g-scale"><div class="g-label">WBS 节点</div><div class="g-track">'+marker+gWeeks.map(date=>'<span class="g-mark" style="left:'+timelinePosition(date)+'%">'+short(date)+'</span>').join('')+'</div></div>'+rows+'</div></div>'+details+'</section>';
+}
+
+function projectMetrics(complete) {
+  const due = wells.filter(well=>well.plan<=cutoff);
+  const actual = wells.filter(well=>well.actual && well.actual<=cutoff);
+  const dueComplete = due.filter(well=>actual.includes(well));
+  const completion = dueComplete.length/due.length;
+  const nodePoints = wells.map(well => {
+    const start = delayScore(day(well.actualStart,well.start),well);
+    if(well.plan>cutoff) return [start,start];
+    if(well.actual) {
+      const score = Math.min(start,delayScore(day(well.actual,well.plan),well));
+      return [score,score];
+    }
+    return complete ? Array(2).fill(Math.min(start,delayScore(day(cutoff,well.plan),well))) : [0,start];
+  });
+  const low = nodePoints.reduce((sum,point)=>sum+point[0],0)/wells.length;
+  const high = nodePoints.reduce((sum,point)=>sum+point[1],0)/wells.length;
+  const gap = Math.max(0,day(demo.release,demo.firstUse));
+  const originalBuffer = day(demo.deadline,demo.baselineDelivery);
+  const buffer = day(demo.deadline,demo.delivery);
+  const loss = clip((originalBuffer-buffer)/originalBuffer);
+  const deliveryScore = buffer<0 ? 0 : 5*(1-.4*loss**2)*.9**demo.revisions;
+  return [
+    {name:'计划与实际完钻井数',weight:15,raw:actual.length+' / '+due.length+' 口',score:5*clip(actual.length/due.length), use:'判断完钻总量是否跟上计划。提前完钻井计入实际总量。', fields:'WBS 第二层「井号」→ 第三层「工况类型、工况计划完成日期、工况实际结束日期」', formula:'5 × min(1, 实际完钻井数 ÷ 计划完钻井数)', example:'北钻-03 提前完钻。表内实际 2 口、计划 2 口，差额 0 口。', gap:'实际评分仍需执行井范围、井关联、正式计划版本与完钻确认。'},
+    {name:'到期井完成率',weight:15,raw:pct(completion),score:5*completion,use:'核对计划到期的井是否已完成。',fields:'WBS 第二层「井号」→ 第三层钻井工况的计划完成日期及实际结束日期',formula:'5 × 到期且已完钻井数 ÷ 计划到期井数',example:'到期井 2 口，其中北钻-01 已完钻，北钻-03 尚未到期。',gap:'井范围、正式计划与完钻状态待确认。表内 50% 用于条件试算。'},
+    {name:'节点偏差',weight:25,raw:complete?'最大逾期 4 天':'北钻-02 待核实',score:complete ? low:null,range:complete?null:[low,high],use:'找出开钻和完钻的延期，并定位对项目得分影响最大的井。',fields:'WBS 第三层「工况计划开始日期、工况计划完成日期、工况实际开始日期、工况实际结束日期」；日报「开钻日期」用于核对。',formula:'节点分 = 5 × max(0, 1 − 延迟天数 ÷ max(2, 计划钻井天数 × 20%))。各井取到期节点最低分，项目对井等权平均。',example:complete?'三井最低节点分分别为 2.50、0.00、5.00。北钻-02 确认为逾期未完钻，分数按截至日暂估。':'按示例井范围及日期口径推演，待核实节点分别取 0 和 5，可得区间 '+fmt(low)+'–'+fmt(high)+'。',gap:'实际结束日期为空时，需要确认截至日确实未完钻，才能按逾期天数暂估。'},
+    {name:'接续用机缺口',weight:15,raw:complete?gap+' 天':'缺释放记录',score:complete?5*clip(1-gap/7):null,use:'发现同一设备无法按计划转场至后续井的风险。',fields:'日报有「钻机型号」，WBS 有任务和工况日期。模拟补齐设备标识、直接接续关系、首次用机和可靠可调用日期。',formula:'缺口 = max(0, 可调用日期 − 后井首次用机日期)；得分 = 5 × max(0, 1 − 最大缺口 ÷ 7 天)',example:complete?'拟用机 '+short(demo.firstUse)+'，预计可调用 '+short(demo.release)+'，缺口 '+gap+' 天，标记橙色预警。':'原表的钻机型号和开钻日期无法定位哪台设备何时交接。',gap:'缺设备唯一标识、计划占用、前后井和释放证据。'},
+    {name:'修编与交付偏差',weight:30,raw:complete?'剩余 '+buffer+' 天':'候选余量 '+buffer+' 天',score:complete?deliveryScore:null,use:'衡量交付余量消耗和有效修编的影响。',fields:'档案「合同结束时间」，WBS 第一层「合同计划完成日期、合同实际结束日期」。模拟补齐开工基线和获批修编版本。',formula:'在期限内且基线余量为正：5 × (1 − 0.40 × 余量损失比例²) × 0.90^有效修编次数。确认超期得 0 分。',example:complete?'基线余量 '+originalBuffer+' 天，当前计划余量 '+buffer+' 天，获批有效修编 '+demo.revisions+' 次。按计划日期暂估。':'以同一交付范围为假设，合同截止 '+short(demo.deadline)+' 与当前计划 '+short(demo.delivery)+' 相差 '+buffer+' 天。',gap:'缺开工基线、审批生效记录、正式交付范围及合同变更。'}
+  ];
+}
+
+function wellMetrics(well,complete){
+  const finished = !!well.actual;
+  const deviation = finished ? day(well.actual,well.plan) : day(cutoff,well.plan);
+  const npt = well.npt/well.drilledHours;
+  const rotary = well.rotary/well.drilledHours;
+  const trip = well.trip/well.footageHours;
+  const waiting = well.waiting/well.buildHours;
+  return [
+    {name:'钻井计划执行',raw:finished?'完钻日期差 '+deviation+' 天':complete?'逾期 '+deviation+' 天':'完钻待核实',score:finished||complete?delayScore(deviation,well):null,use:'查看整井完钻偏差。开钻与钻井周期用于解释。',fields:'WBS L3 钻井工况的计划起止、实际结束日期。',formula:'5 × max(0, 1 − max(0, 完钻偏差) ÷ max(2 天, 计划钻井周期 × 20%))',example:'计划钻井周期 '+day(well.plan,well.start)+' 天，零分线 '+limit(well)+' 天。',gap:'整井完钻映射待确认。空白实绩需要确认后才能当作尚未发生。'},
+    {name:'非生产时效',raw:pct(npt),score:5*clip((.25-npt)/.15),use:'衡量钻井窗口中确认用于非生产的时间。',fields:'WBS L4「工序一级时效、开始时间、结束时间」；L3 钻井实际起止。',formula:'r = 非生产小时 ÷ 钻井历时；得分 = 5 × clip((25% − r) ÷ 15%)',example:well.npt+' 小时 ÷ '+well.drilledHours+' 小时 = '+pct(npt)+'。示例采用平台试行线。',gap:'实际使用需核对一级分类、起止精度及报表窗口覆盖。'},
+    {name:'纯钻时效',raw:pct(rotary),score:5*clip(rotary/.5),use:'衡量钻井历时中实际纯钻时间的占比。',fields:'WBS L4「工序一至三级时效、开始时间、结束时间」；L3 钻井实际起止。',formula:'5 × min(1, (纯钻小时 ÷ 钻井历时) ÷ 50%)',example:well.rotary+' 小时 ÷ '+well.drilledHours+' 小时 = '+pct(rotary)+'。',gap:'需核对纯钻分类映射和共同覆盖时间。'},
+    {name:'起下钻时效',raw:complete?pct(trip):well.trip+' 小时',score:complete?5*clip((.3-trip)/.2):null,use:'查看生产类起下钻占进尺工作时间的比例。',fields:'WBS L4「工序一至三级时效、开始时间、结束时间」。',formula:'r = 生产类起下钻小时 ÷ 进尺工作小时；得分 = 5 × clip((30% − r) ÷ 20%)',example:complete?well.trip+' 小时 ÷ '+well.footageHours+' 小时 = '+pct(trip)+'。分母为模拟补齐值。':'已演示求得 '+well.trip+' 小时生产类起下钻。',gap:'缺进尺工作时间字段或经确认的工序加总定义。'},
+    {name:'任务交接等待',raw:complete?pct(waiting):'空档待核实',score:complete?5*clip(1-waiting/.1):null,use:'区分任务间空档与实际确认的等待损失。',fields:'WBS L3 工况实际起止日期与日报「工作摘要」。',formula:'r = 已确认等待并集小时 ÷ 建井历时；得分 = 5 × clip(1 − r ÷ 10%)',example:complete?well.waiting+' 小时 ÷ '+well.buildHours+' 小时 = '+pct(waiting)+'。模拟已有交接及等待确认。':'先由前工况结束到后工况开始找空档，再核实等待事实。',gap:'缺等待区间、确认记录和结构化原因。'}
+  ];
+}
+
+function tile(label,value,note){
+  return '<div class="tile"><small>'+label+'</small><div class="value">'+value+'</div><small>'+note+'</small></div>';
+}
+function detail(metric,complete){
+  return '<aside class="panel details"><header class="heading"><div><h2>'+metric.name+'</h2><p>计算依据与原始字段</p></div>'+badge(complete?'模拟补齐':'初始字段核对',!complete)+'</header><div class="pad"><p>'+metric.use+'</p><dl><div><dt>初始字段与取数</dt><dd>'+metric.fields+'</dd></div><div><dt>试行公式</dt><dd class="formula">'+metric.formula+'</dd></div><div><dt>本例计算</dt><dd>'+metric.example+'</dd></div><div><dt>初始架构的缺口</dt><dd class="gap">'+metric.gap+'</dd></div></dl></div></aside>';
+}
+function project(complete){
+  const metrics = projectMetrics(complete);
+  const total = complete ? metrics.reduce((sum,m)=>sum+m.score*m.weight/100,0) : null;
+  const legend = complete?'模拟试算 · 含暂估项':'阴影取单值或区间下限 · 橙线为区间 · 空心点为暂缓';
+  return gantt(complete)+'<div class="summary">'+tile('项目生产进度分',total==null?'暂缓':fmt(total)+' <small style="display:inline">/ 5</small>',total==null?'关键记录待核实':'模拟试算 · 含暂估项')+tile('实际 / 计划完钻',metrics[0].raw,'表内井数差额 0 口')+tile('到期井完成率',metrics[1].raw,'已记录完钻 1 / 到期 2 口')+tile('最大接续缺口',metrics[3].raw,complete?'橙色预警 · 模拟设备记录':'缺设备及释放对应关系')+'</div><div class="columns"><section class="panel project-chart"><header class="heading"><div><h2>项目五项评分</h2><p>'+legend+' · 满分 5</p></div></header><div class="pad"><div class="well-chart"><canvas id="project-radar" width="320" height="320" role="img" aria-label="'+metrics.map(m=>m.name+' '+metricScore(m)).join('；')+'"></canvas><div>'+metrics.map((m,i)=>metricButton(m,i,'project',m.raw+' · '+m.weight+'%')).join('')+'</div></div></div></section>'+detail(metrics[selectedMetric.project],complete)+'</div>';
+}
+function metricScore(metric){
+  return metric.range?fmt(metric.range[0])+'–'+fmt(metric.range[1]):fmt(metric.score);
+}
+function metricButton(metric,index,section,caption){
+  return '<button class="metric" data-metric="'+index+'" aria-pressed="'+(selectedMetric[section]===index)+'"><span><strong>'+metric.name+'</strong><small>'+caption+'</small></span><span class="score">'+metricScore(metric)+'</span></button>';
+}
+function wellPage(complete){
+  const current = wells[selectedWell];
+  const metrics = wellMetrics(current,complete);
+  const usable = metrics.filter(metric=>metric.score!=null);
+  const total = usable.length===5 ? usable.reduce((sum,m)=>sum+m.score,0)/5 : null;
+  const radar = complete ? '五轴模拟分' : '阴影为相邻可试算轴 · 空心点为暂缓';
+  return '<div class="columns"><section class="panel"><header class="heading"><div><h2>单井五轴</h2><p>五轴等权 · '+radar+'</p></div><select id="well" aria-label="选择单井">'+wells.map((w,i)=>'<option value="'+i+'" '+(i===selectedWell?'selected':'')+'>'+w.id+'</option>').join('')+'</select></header><div class="pad"><div class="well-chart"><canvas id="radar" width="320" height="320" role="img" aria-label="'+metrics.map(m=>m.name+' '+fmt(m.score)).join('；')+'"></canvas><div>'+metrics.map((m,i)=>'<button class="metric" data-metric="'+i+'" aria-pressed="'+(selectedMetric.well===i)+'"><span><strong>'+m.name+'</strong><small>'+m.raw+'</small></span><span class="score">'+fmt(m.score)+'</span></button>').join('')+'</div></div><p class="note">单井总分 <strong>'+(total===null?'暂缓 · '+usable.length+' / 5 项可试算':fmt(total)+' / 5 · '+(current.actual?'模拟五轴合成':'模拟合成，含暂估项'))+'</strong></p></div></section>'+detail(metrics[selectedMetric.well],complete)+'<section class="panel wide"><header class="heading"><h2>单井辅助指标与历史口径</h2></header><div class="scroll"><table><thead><tr><th>指标</th><th>本例</th><th>输入与用途</th></tr></thead><tbody><tr><td>机械钻速</td><td>'+fmt(current.metres/current.rotary)+' 米/小时</td><td>示例共同覆盖期「日进尺」合计 '+current.metres+' 米 ÷ 纯钻 '+current.rotary+' 小时。单列复盘，分井段仍需关联键。</td></tr><tr><td>日历进尺速度</td><td>'+fmt(current.metres/(current.drilledHours/24))+' 米/天</td><td>同窗口新增进尺 ÷ 钻井自然历时（天），用于在施跟踪。</td></tr><tr><td>旧生产／非生产控制</td><td>保留历史口径</td><td>实际生产、非生产小时由 L4 分类聚合。历史限额型评分退出。</td></tr><tr><td>中完、合同时间利用</td><td>不参与现行五轴</td><td>中完待确认节点；旧合同周期可展示初始字段原值。</td></tr></tbody></table></div></section></div>';
+}
+
+function radar(id,metrics,names){
+  const canvas = document.getElementById(id);
+  const context = canvas.getContext('2d');
+  const point = (axis,score) => {
+    const angle = axis*Math.PI*2/5-Math.PI/2;
+    return [160+Math.cos(angle)*116*score/5,160+Math.sin(angle)*116*score/5];
+  };
+  const polygon = (scores) => {
+    context.beginPath();
+    scores.forEach((score,i)=>{
+      const [x,y] = point(i,score);
+      if(i===0) context.moveTo(x,y); else context.lineTo(x,y);
+    });
+    context.closePath();
+  };
+  context.strokeStyle='#cbdad8';
+  for(let ring=1;ring<=5;ring++){polygon(Array(5).fill(ring));context.stroke();}
+  names.forEach((name,i)=>{
+    const [x,y]=point(i,5);
+    context.beginPath();context.moveTo(160,160);context.lineTo(x,y);context.stroke();
+    const [lx,ly]=point(i,5.65);
+    context.font='13px Microsoft YaHei UI, sans-serif';
+    context.textAlign='center';context.textBaseline='middle';context.fillStyle='#355a57';
+    context.fillText(name,Math.max(26,Math.min(294,lx)),ly);
+  });
+  const plotValues = metrics.map(metric=>metric.score??metric.range?.[0]??null);
+  context.fillStyle='#07887545';
+  context.strokeStyle='#087968';
+  context.lineWidth=2;
+  if(plotValues.every(value=>value!=null)){
+    polygon(plotValues);context.fill();context.stroke();
+  }else{
+    // Fill each supported sector. Missing axes leave a gap instead of plotting a zero.
+    plotValues.forEach((value,i)=>{
+      const next = (i+1)%plotValues.length;
+      if(value==null||plotValues[next]==null) return;
+      const from = point(i,value);
+      const to = point(next,plotValues[next]);
+      context.beginPath();context.moveTo(160,160);context.lineTo(...from);context.lineTo(...to);context.closePath();context.fill();
+      context.beginPath();context.moveTo(...from);context.lineTo(...to);context.stroke();
+    });
+  }
+  metrics.forEach((m,i)=>{
+    if(m.range){
+      const [sx,sy] = point(i,m.range[0]);
+      const [ex,ey] = point(i,m.range[1]);
+      context.beginPath();context.moveTo(sx,sy);context.lineTo(ex,ey);
+      context.strokeStyle='#a05c2d';context.lineWidth=4;context.lineCap='round';context.stroke();
+      return;
+    }
+    const missing = m.score==null;
+    const [x,y] = point(i,missing?5:m.score);
+    context.beginPath();context.arc(x,y,4.3,0,Math.PI*2);
+    context.fillStyle=missing?'#fff':'#067c69';context.fill();
+    context.strokeStyle=missing?'#a05c2d':'#067c69';context.lineWidth=1.5;context.stroke();
+  });
+}
+
+function business(){
+  const reportedCost = 400*145;
+  const value = 100*1200;
+  return '<div class="bench"><article class="panel"><h3>生产进度</h3><p class="value">五项评分</p><p class="muted">跟踪完钻、节点、用机与交付。</p></article><article class="panel"><h3>内部价值工作量</h3><p class="value">'+(value/10000).toFixed(2)+' 万元</p><p class="muted">示例工况价量核对 · 收入评分待设计</p></article><article class="panel"><h3>业务成本</h3><p class="value">'+(reportedCost/10000).toFixed(2)+' 万元</p><p class="muted">示例工况费用 · 成本评分待设计</p></article></div><div class="stack"><section class="panel"><header class="heading"><div><h2>经营数据的用途</h2><p>示例为同一项目的 11 月工况明细</p></div>'+badge('综合评分待设计',true)+'</header><div class="scroll"><table><thead><tr><th>模块</th><th>从哪里取</th><th>怎么算／怎么看</th><th>待核实或缺失</th></tr></thead><tbody><tr><td>内部价值工作量</td><td>WBS L3「实际工作量、综合单价、合计」</td><td>示例假定适用计价量为 100 单位，单价 1,200 元，金额 12.00 万元。可与同范围月计划比较。</td><td>计价口径、币种税费、计划版本</td></tr><tr><td>成本月度偏差</td><td>WBS L3「成本消耗量、成本单价、成本消耗总计」和月计划</td><td>400 × 145 = 58,000 元；同范围月计划 55,000 元，超计划 3,000 元。</td><td>共用分摊、审批与正式版本</td></tr><tr><td>签认、收现</td><td>WBS L3「已确认价值工作量、已收现金额、计划收现时间、收现确认时间」</td><td>可查看工况原值。同笔收现可用两日期相减计算时间差。</td><td>签认范围、单据批次、金额含义及财务口径</td></tr><tr><td>合同履约与后评价</td><td>项目档案「合同结束时间」与 WBS 交付候选日期</td><td>交付偏差看日期差；利润、现金净流入与成本核验需用同范围数据。</td><td>正式交付、合同版本、最终成本及财务关闭</td></tr></tbody></table></div></section></div>';
+}
+
+function model(){
+  return '<div class="stack"><section class="panel"><header class="heading"><h2>从初始录入到评价</h2></header><div class="pad"><div class="flow"><b>项目档案 · WBS · 钻井日报</b><span aria-hidden="true">→</span><b>工序、工况与单井事实</b><span aria-hidden="true">→</span><b>井数、日期差、小时、金额</b><span aria-hidden="true">→</span><b>项目五项 / 单井五轴</b></div><p class="note">候选关联顺序为项目编号与项目、井号、WBS 任务及工况。正式跨表关联需核对唯一性和有效范围。</p></div></section><section class="panel"><header class="heading"><h2>关键缺口及其影响</h2></header><div class="scroll"><table><thead><tr><th>模块</th><th>初始架构可提供</th><th>缺失或待确认</th><th>影响</th></tr></thead><tbody><tr><td>井数、节点</td><td>二层井号、三层工况类型和计划实际起止；日报开钻日期</td><td>执行井清单、井 ID、正式 WBS 版本、整井完钻及未完钻确认</td><td>影响完钻井数、到期完成率和延期评分</td></tr><tr><td>工序与交接</td><td>四层进度明细分类和起止、三层工况起止、日报工作摘要</td><td>进尺工作时间定义、等待确认、井段对应关系</td><td>影响起下钻、交接等待分、分段机械钻速</td></tr><tr><td>设备接续</td><td>队伍或承担部门、设备型号、任务日期</td><td>同设备标识、首次用机、释放时点及直接接续</td><td>接续用机缺口暂缓</td></tr><tr><td>计划与履约</td><td>合同结束时间、合同计划及实际结束日期</td><td>开工基线、历次生效修编、正式交付范围与合同变更</td><td>完整修编与交付评分暂缓</td></tr><tr><td>经营与财务</td><td>工况计价、成本及计划、部分金额和收现日期</td><td>计价口径、签认批次和范围、财务项目编号、结算及关闭事实</td><td>影响收入成本可比及后评价</td></tr></tbody></table></div></section></div>';
+}
+
+function render(){
+  const complete = scenarios.value==='complete';
+  const scroll = document.getElementById('gantt-scroll')?.scrollLeft || 0;
+  document.querySelectorAll('[data-tab]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tab===tab)));
+  content.innerHTML = ({project,well:wellPage,business,model})[tab](complete);
+  if(tab==='project'){
+    document.getElementById('gantt-scroll').scrollLeft = scroll;
+    radar('project-radar',projectMetrics(complete),['完钻井数','到期完成','节点偏差','用机缺口','修编交付']);
+  }
+  if(tab==='well') radar('radar',wellMetrics(wells[selectedWell],complete),['计划执行','非生产','纯钻','起下钻','交接等待']);
+}
+document.addEventListener('click',event=>{
+  const button = event.target.closest('button');
+  if(!button) return;
+  if(button.dataset.tab){tab=button.dataset.tab;render();}
+  if(button.dataset.metric!=null){
+    selectedMetric[tab]=Number(button.dataset.metric);
+    render();
+    content.querySelector('[data-metric="'+selectedMetric[tab]+'"]').focus({preventScroll:true});
+  }
+  if(button.dataset.expand){
+    const code = button.dataset.expand;
+    selectedMilestone=null;
+    if(expandedWbs.has(code)){
+      expandedWbs.delete(code);
+      if(code==='PROJECT'||selectedWbs?.startsWith(code+'.')) selectedWbs=code;
+    }else{
+      expandedWbs.add(code);
+      selectedWbs=code;
+    }
+    render();
+    content.querySelector('[data-expand="'+code+'"]').focus({preventScroll:true});
+  }
+  if(button.dataset.node){
+    const code = button.dataset.node;
+    selectedMilestone=null;
+    selectedWbs=code;
+    const node = nodes.find(item=>item.code===code);
+    for(let parent=node.parent;parent;parent=nodes.find(item=>item.code===parent)?.parent) expandedWbs.add(parent);
+    if(nodes.some(node=>node.parent===code)) expandedWbs.add(code);
+    render();
+    const target = button.dataset.bar?'[data-node="'+code+'"][data-bar="'+button.dataset.bar+'"]':'.g-name[data-node="'+code+'"]';
+    content.querySelector(target).focus({preventScroll:true});
+  }
+  if(button.dataset.milestone){
+    const eventId = button.dataset.milestone;
+    selectedMilestone=eventId;
+    selectedWbs=null;
+    render();
+    const selector = '[data-milestone="'+eventId+'"]';
+    content.querySelector(selector+(button.dataset.marker?'[data-marker="'+button.dataset.marker+'"]':'')).focus({preventScroll:true});
+  }
+  if(button.dataset.well!=null){
+    selectedWell=Number(button.dataset.well);tab='well';selectedMetric.well=0;render();
+    document.getElementById('well').focus();
+  }
+});
+document.addEventListener('change',event=>{
+  if(event.target===scenarios) render();
+  if(event.target.id==='completed-wells'){
+    showCompletedWells=event.target.checked;
+    render();document.getElementById('completed-wells').focus({preventScroll:true});
+  }
+  if(event.target.id==='well'){
+    selectedWell=Number(event.target.value);render();document.getElementById('well').focus({preventScroll:true});
+  }
+});
+render();
+</script>
+</body>
+</html>
